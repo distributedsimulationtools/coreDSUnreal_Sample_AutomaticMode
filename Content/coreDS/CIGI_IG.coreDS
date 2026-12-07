@@ -1,0 +1,76 @@
+{
+   "$schema": "https://ds.tools/schemas/coreDS/config-4.schema.json",
+   "formatVersion": 4,
+   "name": "CIGI 4 IG",
+   "description": "Plays a CIGI IG of the multicast group 239.255.0.1: shows the entities of the host that runs, in another sample or on another computer, through the Automatic Mode. Several IGs can run at once.",
+   "connection": {
+      "protocol": "CIGI",
+      "connector": {
+         "library": "DLC_CIGI-V4",
+         "standard": "CIGI V4"
+      },
+      "model": {
+         "fom": [
+            "CIGI_V4_SISO-STD-013-2014.xml"
+         ]
+      },
+      "cigi": {
+         "version": 4,
+         "role": "IG",
+         "peerAddress": "239.255.0.1",
+         "localAddress": "",
+         "hostPort": 8005,
+         "igPort": 8004,
+         "frameRate": 60
+      },
+      "callbacks": {
+         "delivery": "HLA_EVOKED",
+         "log": false,
+         "maximumTime": 0.1,
+         "minimumTime": 0.0,
+         "reportingLevel": 1
+      }
+   },
+   "mappings": [
+      {
+         "id": "AutomaticMode-from-CIGIobject.Entity",
+         "description": "Every received entity is spawned by the Automatic Mode, from its entity type.",
+         "direction": "in",
+         "kind": "object",
+         "remote": "CIGIobject.Entity",
+         "local": "AutomaticMode",
+         "hooks": {
+            "onUpdate": [
+               "UseCIGIEntityTypeAsUniqueIdentifier.lua",
+               "convertPoseFromCIGIToUnreal.lua"
+            ]
+         },
+         "fields": [
+            {
+               "remote": "EntityPosition.LatitudeXOffset",
+               "local": "Location.X"
+            },
+            {
+               "remote": "EntityPosition.LongitudeYOffset",
+               "local": "Location.Y"
+            },
+            {
+               "remote": "EntityPosition.AltitudeZOffset",
+               "local": "Location.Z"
+            },
+            {
+               "remote": "EntityPosition.Yaw",
+               "local": "Orientation.phi"
+            },
+            {
+               "remote": "EntityPosition.Pitch",
+               "local": "Orientation.theta"
+            },
+            {
+               "remote": "EntityPosition.Roll",
+               "local": "Orientation.psi"
+            }
+         ]
+      }
+   ]
+}
