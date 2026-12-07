@@ -1,301 +1,138 @@
 {
-   "ConfigType" : 0,
-   "DISConfig" : {
-      "AutomaticEntityStateUpdateManagement" : false,
-      "DISAppNumber" : 3001,
-      "DISDestinationAddress" : "0.0.0.0",
-      "DISDisVer" : 5,
-      "DISEnableExpertMode" : false,
-      "DISExerciseID" : 1,
-      "DISJoinMulticastGroup" : false,
-      "DISMulticastAddress" : "224.0.0.1",
-      "DISNIA" : "0.0.0.0",
-      "DISPort" : 3000,
-      "DISRcvBuffSize" : 2048,
-      "DISSiteNumber" : 1,
-      "DISTimeStampFormat" : 0,
-      "DISUseAsyncIO" : false,
-      "DropOutofSequencePacketAbsolute" : false,
-      "DropOutofSequencePacketEntity" : false,
-      "EntityStatePDUUpdateFrequency" : 5,
-      "KeepAliveTimeout" : 5,
-      "SendCompleteEntityStatePDUPeriodically" : false,
-      "UseESUForKeepAlive" : false
-   },
-   "Federate" : {
-      "AutoAchieveSyncPoints" : false,
-      "CallbackReportingLevel" : 1,
-      "CallbacksToLog" : false,
-      "CreateFederationExecution" : true,
-      "DeleteFederationExecution" : true,
-      "DiscoverEverything" : false,
-      "EnableAsynchronousDelivery" : false,
-      "EnableProvideAttributeValues" : false,
-      "EnableSynchronization" : true,
-      "EnableTimeConstrained" : false,
-      "EnableTimeRegulation" : false,
-      "FOMFileList" : [
-         "RPR_FOM_v2.0_1516-2010.xml"
-      ],
-      "FederateName" : "AutomaticMode_Player2",
-      "FederateType" : "Player",
-      "FederationName" : "coreDSUnreal",
-      "HLACallbackDeliveryMecanism" : "HLA_EVOKED",
-      "LogToFile" : {
-         "Destination" : "",
-         "Enabled" : false,
-         "Filter" : "%Severity% >= error",
-         "MaxVerbose" : "%Severity% >= error"
+   "$schema": "https://ds.tools/schemas/coreDS/config-4.schema.json",
+   "formatVersion": 4,
+   "generator": "coreDS 4.0.1021.0",
+   "connection": {
+      "protocol": "HLA",
+      "connector": {
+         "compiler": "VC142",
+         "library": "DLC_1516e_VC142_x64",
+         "standard": "1516e",
+         "vendor": "DLC"
       },
-      "LogicalTimeImplementationName" : "Double",
-      "LookAhead" : 0.10,
-      "MIMmodule" : "",
-      "MaximumCallbackTime" : 0.10,
-      "MinimumCallbackTime" : 0.0,
-      "ObjectPublishList" : [
-         {
-            "Attributes" : [ "Spatial", "EntityType" ],
-            "Object" : "HLAobjectRoot.BaseEntity.PhysicalEntity"
+      "model": {
+         "fom": [ "RPR_FOM_v2.0_1516-2010.xml" ]
+      },
+      "hla": {
+         "createFederation": true,
+         "deleteFederation": true,
+         "federate": "AutomaticMode_Player2",
+         "federateType": "Player",
+         "federation": "coreDSUnreal",
+         "provideAttributeValues": false,
+         "requestAttributeValueUpdate": false,
+         "resignAction": "Delete Objects",
+         "sync": {
+            "autoAchieve": false,
+            "enabled": true,
+            "pointName": "SyncPoint",
+            "register": false
          },
-         {
-            "Attributes" : [ "Spatial", "EntityType" ],
-            "Object" : "HLAobjectRoot.BaseEntity.PhysicalEntity.Lifeform.Human"
-         },
-         {
-            "Attributes" : [ "Spatial", "EntityType" ],
-            "Object" : "HLAobjectRoot.BaseEntity.PhysicalEntity.Munition"
+         "time": {
+            "asynchronousDelivery": false,
+            "constrained": false,
+            "implementation": "Double",
+            "lookahead": 0.1,
+            "regulating": false,
+            "startAtGALT": false,
+            "step": 1.0
          }
-      ],
-      "ObjectSubcribeList" : [
-         {
-            "Attributes" : [ "Spatial", "EntityType" ],
-            "Object" : "HLAobjectRoot.BaseEntity.PhysicalEntity"
-         }
-      ],
-      "OptionalFOMFileList" : null,
-      "RegisterSynchronizationPoint" : false,
-      "RequestAttributeValuesUpdate" : false,
-      "ResignAction" : "Delete Objects",
-      "StartAtGALT" : false,
-      "SynchronizationPointName" : "SyncPoint",
-      "TimeStep" : 1.0
-   },
-   "Metadata" : {
-      "FedInfoAppDom" : "",
-      "FedInfoMOMVer" : "",
-      "FedInfoModDate" : "",
-      "FedInfoName" : "",
-      "FedInfoPurposes" : "",
-      "FedInfoSponsor" : "",
-      "FedInfoType" : "",
-      "FedInfoVersion" : "",
-      "POCEmail" : "",
-      "POCFirstName" : "",
-      "POCHonorName" : "",
-      "POCLastName" : "",
-      "POCOrganisationName" : "",
-      "POCPhoneNumber" : ""
-   },
-   "ObjectLinkSimLocalIn" : [
-      {
-         "HLAobjectRoot.BaseEntity.PhysicalEntity" : [ "AutomaticMode" ]
-      }
-   ],
-   "ObjectLinkSimLocalOut" : [
-      {
-         "Gun" : "HLAobjectRoot.BaseEntity.PhysicalEntity.Lifeform.Human"
       },
-      {
-         "Munition" : "HLAobjectRoot.BaseEntity.PhysicalEntity.Munition"
+      "callbacks": {
+         "delivery": "HLA_EVOKED",
+         "log": false,
+         "maximumTime": 0.1,
+         "minimumTime": 0.0,
+         "reportingLevel": 1
       }
-   ],
-   "ObjectMappingIn" : [
+   },
+   "interest": {
+      "publish": [
+         {
+            "attributes": [ "Spatial", "EntityType" ],
+            "kind": "object",
+            "remote": "HLAobjectRoot.BaseEntity.PhysicalEntity"
+         }
+      ]
+   },
+   "mappings": [
       {
-         "HLAobjectRoot.BaseEntity.PhysicalEntity" : [
-            {
-               "HLAobjectRoot.BaseEntity.PhysicalEntity" : "AutomaticMode"
-            },
-            {
-               "EntityType" : [
-                  {
-                     "On Data Received" : "UseEntityTypeAsUniqueIdentifier.lua"
-                  }
-               ]
-            },
-            {
-               "HLAobjectRoot.BaseEntity.PhysicalEntity" : "AutomaticMode"
-            },
-            {
-               "Spatial" : [
-                  {
-                     "On Data Received" : "convertPositionFromHLAToUnreal.lua"
-                  },
-                  {
-                     "Orientation.Phi" : "Orientation.phi"
-                  },
-                  {
-                     "Orientation.Psi" : "Orientation.psi"
-                  },
-                  {
-                     "Orientation.Theta" : "Orientation.theta"
-                  },
-                  {
-                     "WorldLocation.X" : "Location.X"
-                  },
-                  {
-                     "WorldLocation.Y" : "Location.Y"
-                  },
-                  {
-                     "WorldLocation.Z" : "Location.Z"
-                  }
-               ]
-            }
-         ]
-      }
-   ],
-   "ObjectMappingOut" : [
-      {
-         "Gun" : [
-            {
-               "Gun" : "HLAobjectRoot.BaseEntity.PhysicalEntity.Lifeform.Human"
-            },
-            {
-               "EntityType" : [
-                  {
-                     "Category" : 0
-                  },
-                  {
-                     "CountryCode" : 0
-                  },
-                  {
-                     "Domain" : 1
-                  },
-                  {
-                     "EntityKind" : 3
-                  },
-                  {
-                     "Extra" : 0
-                  },
-                  {
-                     "Specific" : 0
-                  },
-                  {
-                     "Subcategory" : 0
-                  }
-               ]
-            },
-            {
-               "Gun" : "HLAobjectRoot.BaseEntity.PhysicalEntity.Lifeform.Human"
-            },
-            {
-               "Spatial" : [
-                  {
-                     "DeadReckoningAlgorithm" : 1
-                  },
-                  {
-                     "IsFrozen" : 0
-                  },
-                  {
-                     "On Data Updated" : "convertUnrealPositionToHLA.lua"
-                  },
-                  {
-                     "Orientation.Phi" : "Orientation.phi"
-                  },
-                  {
-                     "Orientation.Psi" : "Orientation.psi"
-                  },
-                  {
-                     "Orientation.Theta" : "Orientation.theta"
-                  },
-                  {
-                     "WorldLocation.X" : "Location.X"
-                  },
-                  {
-                     "WorldLocation.Y" : "Location.Y"
-                  },
-                  {
-                     "WorldLocation.Z" : "Location.Z"
-                  }
-               ]
-            }
+         "id": "AutomaticMode-from-HLAobjectRoot.BaseEntity.PhysicalEntity",
+         "direction": "in",
+         "kind": "object",
+         "remote": "HLAobjectRoot.BaseEntity.PhysicalEntity",
+         "local": "AutomaticMode",
+         "attributes": [ "Spatial", "EntityType" ],
+         "fields": [
+            { "remote": "EntityType", "hooks": { "onUpdate": "UseEntityTypeAsUniqueIdentifier.lua" } },
+            { "remote": "Spatial", "hooks": { "onUpdate": "convertPositionFromHLAToUnreal.lua" } },
+            { "remote": "Spatial.Orientation.Phi", "local": "Orientation.phi" },
+            { "remote": "Spatial.Orientation.Psi", "local": "Orientation.psi" },
+            { "remote": "Spatial.Orientation.Theta", "local": "Orientation.theta" },
+            { "remote": "Spatial.WorldLocation.X", "local": "Location.X" },
+            { "remote": "Spatial.WorldLocation.Y", "local": "Location.Y" },
+            { "remote": "Spatial.WorldLocation.Z", "local": "Location.Z" }
          ]
       },
       {
-         "Munition" : [
-            {
-               "Munition" : "HLAobjectRoot.BaseEntity.PhysicalEntity.Munition"
-            },
-            {
-               "EntityType" : [
-                  {
-                     "Category" : 1
-                  },
-                  {
-                     "CountryCode" : 1
-                  },
-                  {
-                     "Domain" : 1
-                  },
-                  {
-                     "EntityKind" : 2
-                  },
-                  {
-                     "Extra" : 1
-                  },
-                  {
-                     "Specific" : 1
-                  },
-                  {
-                     "Subcategory" : 1
-                  }
-               ]
-            },
-            {
-               "Munition" : "HLAobjectRoot.BaseEntity.PhysicalEntity.Munition"
-            },
-            {
-               "Spatial" : [
-                  {
-                     "DeadReckoningAlgorithm" : 1
-                  },
-                  {
-                     "IsFrozen" : 0
-                  },
-                  {
-                     "On Data Updated" : "convertUnrealPositionToHLA.lua"
-                  },
-                  {
-                     "Orientation.Phi" : "Orientation.phi"
-                  },
-                  {
-                     "Orientation.Psi" : "Orientation.psi"
-                  },
-                  {
-                     "Orientation.Theta" : "Orientation.theta"
-                  },
-                  {
-                     "WorldLocation.X" : "Location.X"
-                  },
-                  {
-                     "WorldLocation.Y" : "Location.Y"
-                  },
-                  {
-                     "WorldLocation.Z" : "Location.Z"
-                  }
-               ]
-            }
+         "id": "Gun-to-HLAobjectRoot.BaseEntity.PhysicalEntity.Lifeform.Human",
+         "direction": "out",
+         "kind": "object",
+         "remote": "HLAobjectRoot.BaseEntity.PhysicalEntity.Lifeform.Human",
+         "local": "Gun",
+         "attributes": [ "Spatial", "EntityType" ],
+         "fields": [
+            { "remote": "EntityType.Category", "value": 0 },
+            { "remote": "EntityType.CountryCode", "value": 0 },
+            { "remote": "EntityType.Domain", "value": 1 },
+            { "remote": "EntityType.EntityKind", "value": 3 },
+            { "remote": "EntityType.Extra", "value": 0 },
+            { "remote": "EntityType.Specific", "value": 0 },
+            { "remote": "EntityType.Subcategory", "value": 0 },
+            { "remote": "Spatial.DeadReckoningAlgorithm", "value": 1 },
+            { "remote": "Spatial.IsFrozen", "value": 0 },
+            { "remote": "Spatial", "hooks": { "onUpdate": "convertUnrealPositionToHLA.lua" } },
+            { "remote": "Spatial.Orientation.Phi", "local": "Orientation.phi" },
+            { "remote": "Spatial.Orientation.Psi", "local": "Orientation.psi" },
+            { "remote": "Spatial.Orientation.Theta", "local": "Orientation.theta" },
+            { "remote": "Spatial.WorldLocation.X", "local": "Location.X" },
+            { "remote": "Spatial.WorldLocation.Y", "local": "Location.Y" },
+            { "remote": "Spatial.WorldLocation.Z", "local": "Location.Z" }
+         ]
+      },
+      {
+         "id": "Munition-to-HLAobjectRoot.BaseEntity.PhysicalEntity.Munition",
+         "direction": "out",
+         "kind": "object",
+         "remote": "HLAobjectRoot.BaseEntity.PhysicalEntity.Munition",
+         "local": "Munition",
+         "attributes": [ "Spatial", "EntityType" ],
+         "fields": [
+            { "remote": "EntityType.Category", "value": 1 },
+            { "remote": "EntityType.CountryCode", "value": 1 },
+            { "remote": "EntityType.Domain", "value": 1 },
+            { "remote": "EntityType.EntityKind", "value": 2 },
+            { "remote": "EntityType.Extra", "value": 1 },
+            { "remote": "EntityType.Specific", "value": 1 },
+            { "remote": "EntityType.Subcategory", "value": 1 },
+            { "remote": "Spatial.DeadReckoningAlgorithm", "value": 1 },
+            { "remote": "Spatial.IsFrozen", "value": 0 },
+            { "remote": "Spatial", "hooks": { "onUpdate": "convertUnrealPositionToHLA.lua" } },
+            { "remote": "Spatial.Orientation.Phi", "local": "Orientation.phi" },
+            { "remote": "Spatial.Orientation.Psi", "local": "Orientation.psi" },
+            { "remote": "Spatial.Orientation.Theta", "local": "Orientation.theta" },
+            { "remote": "Spatial.WorldLocation.X", "local": "Location.X" },
+            { "remote": "Spatial.WorldLocation.Y", "local": "Location.Y" },
+            { "remote": "Spatial.WorldLocation.Z", "local": "Location.Z" }
          ]
       }
    ],
-   "RTIConfiguration" : {
-      "Compiler" : "VC142",
-      "DLLName" : "DLC_1516e_VC142_x64",
-      "LocalDesignatorsExtra" : "",
-      "Manufacturer" : "DLC",
-      "OverEncDecFOM" : "",
-      "RTILibPath" : "",
-      "Standard" : "1516e",
-      "SystemVariables" : null
-   },
-   "Version" : "3.0.512-dev"
+   "options": {
+      "LogToFile": {
+         "Destination": "",
+         "Enabled": false,
+         "Filter": "%Severity% >= error",
+         "MaxVerbose": "%Severity% >= error"
+      }
+   }
 }

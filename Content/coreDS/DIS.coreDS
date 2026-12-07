@@ -1,651 +1,179 @@
 {
-   "ConfigType" : 1,
-   "DISConfig" : {
-      "AutomaticEntityStateUpdateManagement" : false,
-      "DISAppNumber" : 3010,
-      "DISDestinationAddress" : "255.255.255.255",
-      "DISDisVer" : 5,
-      "DISEnableExpertMode" : true,
-      "DISExerciseID" : 1,
-      "DISJoinMulticastGroup" : false,
-      "DISMulticastAddress" : "239.0.0.1",
-      "DISNIA" : "0.0.0.0",
-      "DISPort" : 3000,
-      "DISRcvBuffSize" : 2048,
-      "DISSiteNumber" : 1,
-      "DISTimeStampFormat" : 0,
-      "DISUseAsyncIO" : false,
-      "DropOutofSequencePacketAbsolute" : false,
-      "DropOutofSequencePacketEntity" : false,
-      "EntityStatePDUUpdateFrequency" : 1,
-      "KeepAliveTimeout" : 5,
-      "SendCompleteEntityStatePDUPeriodically" : true,
-      "UseESUForKeepAlive" : true
-   },
-   "Federate" : {
-      "AutoAchieveSyncPoints" : false,
-      "CallbackReportingLevel" : 1,
-      "CallbacksToLog" : false,
-      "CreateFederationExecution" : true,
-      "DeleteFederationExecution" : true,
-      "DiscoverEverything" : false,
-      "EnableAsynchronousDelivery" : false,
-      "EnableProvideAttributeValues" : false,
-      "EnableSynchronization" : false,
-      "EnableTimeConstrained" : false,
-      "EnableTimeRegulation" : false,
-      "FOMFileList" : [
-         "DIS_V5_IEEE_1278.1-1995_expert.xml"
-      ],
-      "FederateName" : "",
-      "FederateType" : "",
-      "FederationName" : "",
-      "HLACallbackDeliveryMecanism" : "HLA_EVOKED",
-      "LogToFile" : {
-         "Destination" : "",
-         "Enabled" : false,
-         "Filter" : "%Severity% >= error",
-         "MaxVerbose" : "%Severity% >= error"
+   "$schema": "https://ds.tools/schemas/coreDS/config-4.schema.json",
+   "formatVersion": 4,
+   "generator": "coreDS 4.0.1021.0",
+   "connection": {
+      "protocol": "DIS",
+      "connector": {
+         "compiler": "DLC",
+         "library": "DLC_DIS-V5",
+         "standard": "DIS V5"
       },
-      "LogicalTimeImplementationName" : "Double",
-      "LookAhead" : 0.10,
-      "MIMmodule" : "",
-      "MaximumCallbackTime" : 0.10,
-      "MinimumCallbackTime" : 0.0,
-      "ObjectPublishList" : [
-         {
-            "Attributes" : [
-               "EntityID",
-               "ForceID",
-               "NumberOfVariableParameters",
-               "EntityType",
-               "AlternativeEntityType",
-               "LinearVelocity",
-               "LocationInWorldCoordinates",
-               "Orientation",
-               "Appearance",
-               "DeadReckoning",
-               "Marking",
-               "Capabilities",
-               "VariableParameters"
-            ],
-            "Object" : "DISobject.Entity State"
-         }
-      ],
-      "ObjectSubcribeList" : [
-         {
-            "Attributes" : [
-               "EntityID",
-               "ForceID",
-               "NumberOfVariableParameters",
-               "EntityType",
-               "AlternativeEntityType",
-               "LinearVelocity",
-               "LocationInWorldCoordinates",
-               "Orientation",
-               "Appearance",
-               "DeadReckoning",
-               "Marking",
-               "Capabilities",
-               "VariableParameters"
-            ],
-            "Object" : "DISobject.Entity State"
-         }
-      ],
-      "OptionalFOMFileList" : null,
-      "RegisterSynchronizationPoint" : false,
-      "RequestAttributeValuesUpdate" : true,
-      "ResignAction" : "Delete Objects",
-      "StartAtGALT" : false,
-      "SynchronizationPointName" : "SyncPoint",
-      "TimeStep" : 1.0
-   },
-   "Metadata" : {
-      "FedInfoAppDom" : "",
-      "FedInfoMOMVer" : "",
-      "FedInfoModDate" : "",
-      "FedInfoName" : "",
-      "FedInfoPurposes" : "",
-      "FedInfoSponsor" : "",
-      "FedInfoType" : "",
-      "FedInfoVersion" : "",
-      "POCEmail" : "",
-      "POCFirstName" : "",
-      "POCHonorName" : "",
-      "POCLastName" : "",
-      "POCOrganisationName" : "",
-      "POCPhoneNumber" : ""
-   },
-   "ObjectLinkSimLocalIn" : [
-      {
-         "DISobject.Entity State" : [ "AutomaticMode" ]
-      }
-   ],
-   "ObjectLinkSimLocalOut" : [
-      {
-         "Gun" : "DISobject.Entity State"
+      "model": {
+         "fom": [ "DIS_V5_IEEE_1278.1-1995_expert.xml" ]
       },
-      {
-         "Munition" : "DISobject.Entity State"
+      "dis": {
+         "applicationId": 3010,
+         "asyncIO": false,
+         "automaticEntityStateUpdate": false,
+         "destinationAddress": "255.255.255.255",
+         "dropOutOfSequence": {
+            "absolute": false,
+            "perEntity": false
+         },
+         "entityStateUpdateFrequency": 1,
+         "exerciseId": 1,
+         "expertMode": true,
+         "joinMulticastGroup": false,
+         "keepAlive": {
+            "timeout": 5,
+            "useEntityStateUpdate": true
+         },
+         "multicastAddress": "239.0.0.1",
+         "networkInterface": "0.0.0.0",
+         "port": 3000,
+         "receiveBufferSize": 2048,
+         "sendCompleteEntityStatePeriodically": true,
+         "siteId": 1,
+         "timestampFormat": 0,
+         "version": 5
+      },
+      "callbacks": {
+         "delivery": "HLA_EVOKED",
+         "log": false,
+         "maximumTime": 0.1,
+         "minimumTime": 0.0,
+         "reportingLevel": 1
       }
-   ],
-   "ObjectMappingIn" : [
+   },
+   "mappings": [
       {
-         "DISobject.Entity State" : [
-            {
-               "DISobject.Entity State" : "AutomaticMode"
-            },
-            {
-               "DISobject.Entity State" : [
-                  {
-                     "On Item Updated" : "convertPositionFromDISToUnreal.lua"
-                  }
-               ]
-            },
-            {
-               "DISobject.Entity State" : "AutomaticMode"
-            },
-            {
-               "EntityType" : [
-                  {
-                     "On Data Received" : "UseEntityTypeAsUniqueIdentifier.lua"
-                  }
-               ]
-            },
-            {
-               "DISobject.Entity State" : "AutomaticMode"
-            },
-            {
-               "LocationInWorldCoordinates" : [
-                  {
-                     "X" : "Location.X"
-                  },
-                  {
-                     "Y" : "Location.Y"
-                  },
-                  {
-                     "Z" : "Location.Z"
-                  }
-               ]
-            },
-            {
-               "DISobject.Entity State" : "AutomaticMode"
-            },
-            {
-               "Orientation" : [
-                  {
-                     "On Data Received" : ""
-                  },
-                  {
-                     "Phi" : "Orientation.phi"
-                  },
-                  {
-                     "Psi" : "Orientation.psi"
-                  },
-                  {
-                     "Theta" : "Orientation.theta"
-                  }
-               ]
-            }
-         ]
-      }
-   ],
-   "ObjectMappingOut" : [
-      {
-         "Gun" : [
-            {
-               "Gun" : "DISobject.Entity State"
-            },
-            {
-               "AlternativeEntityType" : [
-                  {
-                     "Category" : 0
-                  },
-                  {
-                     "CountryCode" : 0
-                  },
-                  {
-                     "Domain" : 1
-                  },
-                  {
-                     "EntityKind" : 3
-                  },
-                  {
-                     "Extra" : 0
-                  },
-                  {
-                     "Specific" : 0
-                  },
-                  {
-                     "Subcategory" : 0
-                  }
-               ]
-            },
-            {
-               "Gun" : "DISobject.Entity State"
-            },
-            {
-               "Appearance" : [
-                  {
-                     "Appearance" : 0
-                  }
-               ]
-            },
-            {
-               "Gun" : "DISobject.Entity State"
-            },
-            {
-               "Capabilities" : [
-                  {
-                     "Capabilities" : 0
-                  }
-               ]
-            },
-            {
-               "Gun" : "DISobject.Entity State"
-            },
-            {
-               "DeadReckoning" : [
-                  {
-                     "AngularVelocity.XAngularVelocity" : 0.0
-                  },
-                  {
-                     "AngularVelocity.YAngularVelocity" : 0.0
-                  },
-                  {
-                     "AngularVelocity.ZAngularVelocity" : 0.0
-                  },
-                  {
-                     "DeadReckoningAlgorithm" : 0
-                  },
-                  {
-                     "LinearVelocity.LinearAccelerationX" : 0.0
-                  },
-                  {
-                     "LinearVelocity.LinearAccelerationY" : 0.0
-                  },
-                  {
-                     "LinearVelocity.LinearAccelerationZ" : 0.0
-                  },
-                  {
-                     "OtherParameters" : "0"
-                  }
-               ]
-            },
-            {
-               "Gun" : "DISobject.Entity State"
-            },
-            {
-               "EntityID" : [
-                  {
-                     "EntityIdentify" : "Automatic Generated Object ID"
-                  },
-                  {
-                     "SimulationAddress.ApplicationID" : "Configured Application Number"
-                  },
-                  {
-                     "SimulationAddress.SiteID" : "Configured Site Number"
-                  }
-               ]
-            },
-            {
-               "Gun" : "DISobject.Entity State"
-            },
-            {
-               "EntityType" : [
-                  {
-                     "Category" : 0
-                  },
-                  {
-                     "CountryCode" : 0
-                  },
-                  {
-                     "Domain" : 1
-                  },
-                  {
-                     "EntityKind" : 3
-                  },
-                  {
-                     "Extra" : 0
-                  },
-                  {
-                     "Specific" : 0
-                  },
-                  {
-                     "Subcategory" : 0
-                  }
-               ]
-            },
-            {
-               "Gun" : "DISobject.Entity State"
-            },
-            {
-               "ForceID" : [
-                  {
-                     "ForceID" : 3
-                  }
-               ]
-            },
-            {
-               "Gun" : "DISobject.Entity State"
-            },
-            {
-               "LinearVelocity" : [
-                  {
-                     "XVelocity" : 0.0
-                  },
-                  {
-                     "YVelocity" : 0.0
-                  },
-                  {
-                     "ZVelocity" : 0.0
-                  }
-               ]
-            },
-            {
-               "Gun" : "DISobject.Entity State"
-            },
-            {
-               "LocationInWorldCoordinates" : [
-                  {
-                     "On Data Updated" : "convertUnrealPositionToDIS.lua"
-                  },
-                  {
-                     "X" : "Location.X"
-                  },
-                  {
-                     "Y" : "Location.Y"
-                  },
-                  {
-                     "Z" : "Location.Z"
-                  }
-               ]
-            },
-            {
-               "Gun" : "DISobject.Entity State"
-            },
-            {
-               "Marking" : [
-                  {
-                     "MarkingData" : "GunAuto"
-                  },
-                  {
-                     "MarkingEncodingType" : 1
-                  }
-               ]
-            },
-            {
-               "Gun" : "DISobject.Entity State"
-            },
-            {
-               "NumberOfVariableParameters" : [
-                  {
-                     "NumberOfVariableParameters" : 0
-                  }
-               ]
-            },
-            {
-               "Gun" : "DISobject.Entity State"
-            },
-            {
-               "Orientation" : [
-                  {
-                     "On Data Updated" : "convertOrientationFromUnrealToDIS.lua"
-                  },
-                  {
-                     "Phi" : "Orientation.phi"
-                  },
-                  {
-                     "Psi" : "Orientation.psi"
-                  },
-                  {
-                     "Theta" : "Orientation.theta"
-                  }
-               ]
-            },
-            {
-               "Gun" : "DISobject.Entity State"
-            },
-            {
-               "VariableParameters" : [
-                  {
-                     "VariableParameters" : "0"
-                  }
-               ]
-            }
+         "id": "AutomaticMode-from-DISobject.Entity_State",
+         "direction": "in",
+         "kind": "object",
+         "remote": "DISobject.Entity State",
+         "local": "AutomaticMode",
+         "hooks": { "onUpdate": "convertPositionFromDISToUnreal.lua" },
+         "fields": [
+            { "remote": "EntityType", "hooks": { "onUpdate": "UseEntityTypeAsUniqueIdentifier.lua" } },
+            { "remote": "LocationInWorldCoordinates.X", "local": "Location.X" },
+            { "remote": "LocationInWorldCoordinates.Y", "local": "Location.Y" },
+            { "remote": "LocationInWorldCoordinates.Z", "local": "Location.Z" },
+            { "remote": "Orientation.Phi", "local": "Orientation.phi" },
+            { "remote": "Orientation.Psi", "local": "Orientation.psi" },
+            { "remote": "Orientation.Theta", "local": "Orientation.theta" }
          ]
       },
       {
-         "Munition" : [
-            {
-               "Munition" : "DISobject.Entity State"
-            },
-            {
-               "AlternativeEntityType" : [
-                  {
-                     "Category" : 0
-                  },
-                  {
-                     "CountryCode" : 0
-                  },
-                  {
-                     "Domain" : 1
-                  },
-                  {
-                     "EntityKind" : 2
-                  },
-                  {
-                     "Extra" : 0
-                  },
-                  {
-                     "Specific" : 0
-                  },
-                  {
-                     "Subcategory" : 0
-                  }
-               ]
-            },
-            {
-               "Munition" : "DISobject.Entity State"
-            },
-            {
-               "Appearance" : [
-                  {
-                     "Appearance" : 0
-                  }
-               ]
-            },
-            {
-               "Munition" : "DISobject.Entity State"
-            },
-            {
-               "Capabilities" : [
-                  {
-                     "Capabilities" : 0
-                  }
-               ]
-            },
-            {
-               "Munition" : "DISobject.Entity State"
-            },
-            {
-               "DeadReckoning" : [
-                  {
-                     "AngularVelocity.XAngularVelocity" : 0.0
-                  },
-                  {
-                     "AngularVelocity.YAngularVelocity" : 0.0
-                  },
-                  {
-                     "AngularVelocity.ZAngularVelocity" : 0.0
-                  },
-                  {
-                     "DeadReckoningAlgorithm" : 2
-                  },
-                  {
-                     "LinearVelocity.LinearAccelerationX" : 0.0
-                  },
-                  {
-                     "LinearVelocity.LinearAccelerationY" : 0.0
-                  },
-                  {
-                     "LinearVelocity.LinearAccelerationZ" : 0.0
-                  },
-                  {
-                     "OtherParameters" : "0"
-                  }
-               ]
-            },
-            {
-               "Munition" : "DISobject.Entity State"
-            },
-            {
-               "EntityID" : [
-                  {
-                     "EntityIdentify" : "Automatic Generated Object ID"
-                  },
-                  {
-                     "SimulationAddress.ApplicationID" : "Configured Application Number"
-                  },
-                  {
-                     "SimulationAddress.SiteID" : "Configured Site Number"
-                  }
-               ]
-            },
-            {
-               "Munition" : "DISobject.Entity State"
-            },
-            {
-               "EntityType" : [
-                  {
-                     "Category" : 0
-                  },
-                  {
-                     "CountryCode" : 0
-                  },
-                  {
-                     "Domain" : 1
-                  },
-                  {
-                     "EntityKind" : 2
-                  },
-                  {
-                     "Extra" : 0
-                  },
-                  {
-                     "Specific" : 0
-                  },
-                  {
-                     "Subcategory" : 0
-                  }
-               ]
-            },
-            {
-               "Munition" : "DISobject.Entity State"
-            },
-            {
-               "ForceID" : [
-                  {
-                     "ForceID" : 1
-                  }
-               ]
-            },
-            {
-               "Munition" : "DISobject.Entity State"
-            },
-            {
-               "LinearVelocity" : [
-                  {
-                     "XVelocity" : 0.0
-                  },
-                  {
-                     "YVelocity" : 0.0
-                  },
-                  {
-                     "ZVelocity" : 0.0
-                  }
-               ]
-            },
-            {
-               "Munition" : "DISobject.Entity State"
-            },
-            {
-               "LocationInWorldCoordinates" : [
-                  {
-                     "On Data Updated" : "convertUnrealPositionToDIS.lua"
-                  },
-                  {
-                     "X" : "Location.X"
-                  },
-                  {
-                     "Y" : "Location.Y"
-                  },
-                  {
-                     "Z" : "Location.Z"
-                  }
-               ]
-            },
-            {
-               "Munition" : "DISobject.Entity State"
-            },
-            {
-               "Marking" : [
-                  {
-                     "MarkingData" : "Bullet"
-                  },
-                  {
-                     "MarkingEncodingType" : 1
-                  }
-               ]
-            },
-            {
-               "Munition" : "DISobject.Entity State"
-            },
-            {
-               "NumberOfVariableParameters" : [
-                  {
-                     "NumberOfVariableParameters" : 0
-                  }
-               ]
-            },
-            {
-               "Munition" : "DISobject.Entity State"
-            },
-            {
-               "Orientation" : [
-                  {
-                     "Phi" : 0.0
-                  },
-                  {
-                     "Psi" : 0.0
-                  },
-                  {
-                     "Theta" : 0.0
-                  }
-               ]
-            },
-            {
-               "Munition" : "DISobject.Entity State"
-            },
-            {
-               "VariableParameters" : [
-                  {
-                     "VariableParameters" : "0"
-                  }
-               ]
-            }
+         "id": "Gun-to-DISobject.Entity_State",
+         "direction": "out",
+         "kind": "object",
+         "remote": "DISobject.Entity State",
+         "local": "Gun",
+         "fields": [
+            { "remote": "AlternativeEntityType.Category", "value": 0 },
+            { "remote": "AlternativeEntityType.CountryCode", "value": 0 },
+            { "remote": "AlternativeEntityType.Domain", "value": 1 },
+            { "remote": "AlternativeEntityType.EntityKind", "value": 3 },
+            { "remote": "AlternativeEntityType.Extra", "value": 0 },
+            { "remote": "AlternativeEntityType.Specific", "value": 0 },
+            { "remote": "AlternativeEntityType.Subcategory", "value": 0 },
+            { "remote": "Appearance", "value": 0 },
+            { "remote": "Capabilities", "value": 0 },
+            { "remote": "DeadReckoning.AngularVelocity.XAngularVelocity", "value": 0.0 },
+            { "remote": "DeadReckoning.AngularVelocity.YAngularVelocity", "value": 0.0 },
+            { "remote": "DeadReckoning.AngularVelocity.ZAngularVelocity", "value": 0.0 },
+            { "remote": "DeadReckoning.DeadReckoningAlgorithm", "value": 0 },
+            { "remote": "DeadReckoning.LinearVelocity.LinearAccelerationX", "value": 0.0 },
+            { "remote": "DeadReckoning.LinearVelocity.LinearAccelerationY", "value": 0.0 },
+            { "remote": "DeadReckoning.LinearVelocity.LinearAccelerationZ", "value": 0.0 },
+            { "remote": "DeadReckoning.OtherParameters", "value": 0 },
+            { "remote": "EntityID.EntityIdentify", "builtin": "runtime.objectId" },
+            { "remote": "EntityID.SimulationAddress.ApplicationID", "builtin": "config.connection.dis.applicationId" },
+            { "remote": "EntityID.SimulationAddress.SiteID", "builtin": "config.connection.dis.siteId" },
+            { "remote": "EntityType.Category", "value": 0 },
+            { "remote": "EntityType.CountryCode", "value": 0 },
+            { "remote": "EntityType.Domain", "value": 1 },
+            { "remote": "EntityType.EntityKind", "value": 3 },
+            { "remote": "EntityType.Extra", "value": 0 },
+            { "remote": "EntityType.Specific", "value": 0 },
+            { "remote": "EntityType.Subcategory", "value": 0 },
+            { "remote": "ForceID", "value": 3 },
+            { "remote": "LinearVelocity.XVelocity", "value": 0.0 },
+            { "remote": "LinearVelocity.YVelocity", "value": 0.0 },
+            { "remote": "LinearVelocity.ZVelocity", "value": 0.0 },
+            { "remote": "LocationInWorldCoordinates", "hooks": { "onUpdate": "convertUnrealPositionToDIS.lua" } },
+            { "remote": "LocationInWorldCoordinates.X", "local": "Location.X" },
+            { "remote": "LocationInWorldCoordinates.Y", "local": "Location.Y" },
+            { "remote": "LocationInWorldCoordinates.Z", "local": "Location.Z" },
+            { "remote": "Marking.MarkingData", "value": "GunAuto" },
+            { "remote": "Marking.MarkingEncodingType", "value": 1 },
+            { "remote": "NumberOfVariableParameters", "value": 0 },
+            { "remote": "Orientation", "hooks": { "onUpdate": "convertOrientationFromUnrealToDIS.lua" } },
+            { "remote": "Orientation.Phi", "local": "Orientation.phi" },
+            { "remote": "Orientation.Psi", "local": "Orientation.psi" },
+            { "remote": "Orientation.Theta", "local": "Orientation.theta" },
+            { "remote": "VariableParameters", "value": 0 }
+         ]
+      },
+      {
+         "id": "Munition-to-DISobject.Entity_State",
+         "direction": "out",
+         "kind": "object",
+         "remote": "DISobject.Entity State",
+         "local": "Munition",
+         "fields": [
+            { "remote": "AlternativeEntityType.Category", "value": 0 },
+            { "remote": "AlternativeEntityType.CountryCode", "value": 0 },
+            { "remote": "AlternativeEntityType.Domain", "value": 1 },
+            { "remote": "AlternativeEntityType.EntityKind", "value": 2 },
+            { "remote": "AlternativeEntityType.Extra", "value": 0 },
+            { "remote": "AlternativeEntityType.Specific", "value": 0 },
+            { "remote": "AlternativeEntityType.Subcategory", "value": 0 },
+            { "remote": "Appearance", "value": 0 },
+            { "remote": "Capabilities", "value": 0 },
+            { "remote": "DeadReckoning.AngularVelocity.XAngularVelocity", "value": 0.0 },
+            { "remote": "DeadReckoning.AngularVelocity.YAngularVelocity", "value": 0.0 },
+            { "remote": "DeadReckoning.AngularVelocity.ZAngularVelocity", "value": 0.0 },
+            { "remote": "DeadReckoning.DeadReckoningAlgorithm", "value": 2 },
+            { "remote": "DeadReckoning.LinearVelocity.LinearAccelerationX", "value": 0.0 },
+            { "remote": "DeadReckoning.LinearVelocity.LinearAccelerationY", "value": 0.0 },
+            { "remote": "DeadReckoning.LinearVelocity.LinearAccelerationZ", "value": 0.0 },
+            { "remote": "DeadReckoning.OtherParameters", "value": 0 },
+            { "remote": "EntityID.EntityIdentify", "builtin": "runtime.objectId" },
+            { "remote": "EntityID.SimulationAddress.ApplicationID", "builtin": "config.connection.dis.applicationId" },
+            { "remote": "EntityID.SimulationAddress.SiteID", "builtin": "config.connection.dis.siteId" },
+            { "remote": "EntityType.Category", "value": 0 },
+            { "remote": "EntityType.CountryCode", "value": 0 },
+            { "remote": "EntityType.Domain", "value": 1 },
+            { "remote": "EntityType.EntityKind", "value": 2 },
+            { "remote": "EntityType.Extra", "value": 0 },
+            { "remote": "EntityType.Specific", "value": 0 },
+            { "remote": "EntityType.Subcategory", "value": 0 },
+            { "remote": "ForceID", "value": 1 },
+            { "remote": "LinearVelocity.XVelocity", "value": 0.0 },
+            { "remote": "LinearVelocity.YVelocity", "value": 0.0 },
+            { "remote": "LinearVelocity.ZVelocity", "value": 0.0 },
+            { "remote": "LocationInWorldCoordinates", "hooks": { "onUpdate": "convertUnrealPositionToDIS.lua" } },
+            { "remote": "LocationInWorldCoordinates.X", "local": "Location.X" },
+            { "remote": "LocationInWorldCoordinates.Y", "local": "Location.Y" },
+            { "remote": "LocationInWorldCoordinates.Z", "local": "Location.Z" },
+            { "remote": "Marking.MarkingData", "value": "Bullet" },
+            { "remote": "Marking.MarkingEncodingType", "value": 1 },
+            { "remote": "NumberOfVariableParameters", "value": 0 },
+            { "remote": "Orientation.Phi", "value": 0.0 },
+            { "remote": "Orientation.Psi", "value": 0.0 },
+            { "remote": "Orientation.Theta", "value": 0.0 },
+            { "remote": "VariableParameters", "value": 0 }
          ]
       }
    ],
-   "RTIConfiguration" : {
-      "Compiler" : "DLC",
-      "DLLName" : "DLC_DIS-V5",
-      "LocalDesignatorsExtra" : "",
-      "Manufacturer" : "",
-      "OverEncDecFOM" : "",
-      "RTILibPath" : "",
-      "Standard" : "DIS V5",
-      "SystemVariables" : null
-   },
-   "Version" : "3.0.574"
+   "options": {
+      "LogToFile": {
+         "Destination": "",
+         "Enabled": false,
+         "Filter": "%Severity% >= error",
+         "MaxVerbose": "%Severity% >= error"
+      }
+   }
 }
