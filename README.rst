@@ -59,11 +59,13 @@ The "Object Instance Name" contains the instance name, as received in the Discov
 
 You can open the configuration window either by running the game or from Tools > Distributed Simulation > coreDS Unreal > Show coreDS UI.
 
-This sample comes with 3 preconfigured configurations, in ``Content/coreDS``:
+This sample comes with 5 preconfigured configurations, in ``Content/coreDS``:
 
 - ``DIS.coreDS``: DIS v5
 - ``HLA_Player1.coreDS``: HLA 1516e with the RPR FOM 2.0
 - ``HLA_Player2.coreDS``: HLA 1516e with the RPR FOM 2.0
+- ``CIGI_Host.coreDS``: CIGI 4, host
+- ``CIGI_IG.coreDS``: CIGI 4, image generator (see `Common Image Generator Interface (CIGI)`_)
 
 .. image:: Doc/Images/ConfigurationSelection.png
    :alt: Configuration selection window
@@ -107,6 +109,8 @@ Coordinates
 ~~~~~~~~~~~
 
 Finally, we receive coordinates in geocentric format, which Unreal doesn't use. We could convert the coordinates within Unreal, but that would make it harder to switch to a different distributed simulation protocol. To keep everything configurable at runtime, we use the embedded Lua scripting engine to convert from geocentric coordinates to flat coordinates centred on a given latitude and longitude (the "Reference Latitude", "Reference Longitude" and "Reference Altitude" of the Scene settings).
+
+coreDS Unreal writes the reference position to ``Content/coreDS/Script_Priv/ReferenceLatLongAlt.lua``, which the Lua conversion scripts load with ``require("ReferenceLatLongAlt")``, when the editor starts and when the settings change. Do not copy it to ``Content/coreDS/Script``: the scripts there are found first, so a copy would replace the reference position of the settings.
 
 .. image:: Doc/Images/DISMappingIn.png
    :alt: DIS Mapping In, conversion scripts
@@ -268,3 +272,16 @@ Finally, we send coordinates in local format, which the RPR FOM doesn't use. We 
    :alt: HLA Mapping Out
 
 Set ``convertUnrealPositionToHLA.lua`` as the "On Data Updated" script of the Spatial attribute. It converts the location and the orientation. Scripts are located in ``Content/coreDS/Script``.
+
+Common Image Generator Interface (CIGI)
+---------------------------------------
+
+All the coreDS Unreal samples can also run together over CIGI 4 (Common Image Generator Interface, SISO-STD-013-2014), the protocol between a host, which runs the simulation, and the image generators (IGs), which draw it. One host drives every IG: it sends to the multicast group ``239.255.0.1`` on the IG port, 8004, and the IGs answer on the host port, 8005. Each sample can be the host (``CIGI_Host.coreDS``) or an IG (``CIGI_IG.coreDS``); the Cesium sample is an IG only. Run one host at a time, and as many IGs as you want, on the same computer or on other computers of the network: the host does not wait for the IGs (asynchronous, 60 frames per second), so several IGs can share a computer. The host sends nothing until an IG is in Operate mode. If your network does not carry multicast, set the peer address of the connection to the address of the IG, or to ``127.0.0.1`` on a single computer.
+
+CIGI places the entities in latitude and longitude in degrees and altitude in metres, and orients them with a yaw, a pitch and a roll in degrees from north, east and down. It sends the entity type only in the Entity Control packet, and coreDS receives each packet of an entity as an update of its own. ``__CIGIEntityType.lua`` keeps the type of each entity from its Entity Control, so the Entity Position packets that follow get it too; ``UseCIGIEntityTypeAsUniqueIdentifier.lua`` makes it the ObjectClassSelector, as ``UseEntityTypeAsUniqueIdentifier.lua`` does for DIS. An update without a position, and an entity whose Entity Control has not been received yet, are ignored.
+
+``CIGI_Host.coreDS`` sends the Gun (life form, 3.1) and the Munition (munition, 2.1), each as an Entity Control and an Entity Position. ``convertUnrealPoseToCIGI.lua``, the "On Data Updated" script of the Entity Position, converts the Unreal location and rotation, around the reference position of the Scene settings.
+
+``CIGI_IG.coreDS`` maps every received entity to ``AutomaticMode``. Its "On Update" scripts are ``UseCIGIEntityTypeAsUniqueIdentifier.lua`` and ``convertPoseFromCIGIToUnreal.lua``, which converts the position back to the Unreal world. The orientation needs no conversion: the yaw, the pitch and the roll from north are those of the Unreal level, whose X is north. Scripts are located in ``Content/coreDS/Script``.
+
+CIGI has no message: the samples that send a shot over DIS or HLA do not send it over CIGI.
