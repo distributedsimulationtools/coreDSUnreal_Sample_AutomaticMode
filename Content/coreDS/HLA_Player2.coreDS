@@ -24,7 +24,7 @@
          "resignAction": "Delete Objects",
          "sync": {
             "autoAchieve": false,
-            "enabled": true,
+            "enabled": false,
             "pointName": "SyncPoint",
             "register": false
          },
